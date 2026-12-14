@@ -13,13 +13,13 @@
 // nodes[i].word
 // nodes[i].next_words[j]
 
-int count = 0;;
-int max_count = 1000;
+int count = 0;
+int max_count = 100;
 void generate(char* last_word) {
-    count++;
-    if (count > max_count) {
-        return;
-    }
+    // count++;
+    // if (count > max_count) {
+    //     return;
+    // }
     if (strcmp(last_word, "PROGRAM_START") == 0) {
         int chosen_index = rand() % arrlen(nodes);
         char* word = nodes[chosen_index].word;
@@ -36,6 +36,9 @@ void generate(char* last_word) {
                         // printf("c is empty\n");
                     } else {
                         printf("%s ", word);
+                        if (strcmp(word, "?") == 0 || strcmp(word, "!") == 0 || strcmp(word, ".") == 0) {
+                            return;
+                        }
                         generate(word);
                         return;
                     }
@@ -46,8 +49,9 @@ void generate(char* last_word) {
     }
 }
 
-int main(int argc, char** argv[]) {
+int main(int argc, char* argv[]) {
     srand(time(NULL));
     printf("\n%s\n\n", "Starting!");
     generate("PROGRAM_START");
+    printf("\n\nFinished!\n");
 }

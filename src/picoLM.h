@@ -1,6 +1,6 @@
 #ifndef picoLM
 #define picoLM
-#define max_next 6092
+#define max_next 10000
 
 typedef struct {
     char* word;
