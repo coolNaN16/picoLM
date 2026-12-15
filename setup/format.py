@@ -1,17 +1,24 @@
-import string
-file = open("../tools/input.txt")
-text = file.read()
-# text = text.lower()
-text = text.replace(".", " .")
-text = text.replace(",", " ,")
-text = text.replace("?", " ?")
-text = text.replace("!", " !")
-text = text.replace(";", " ;")
-text = text.replace(":", " :")
-text = text.replace('"', "")
-text = text.replace("'", "")
-text = text.replace("(", "")
-text = text.replace(")", "")
+import glob
+
+text_array = ""
+text = ""
+
+input_file_paths = glob.glob("../setup/inputs/*")
+
+for paths in input_file_paths:
+    file = open(paths)
+    text += " " + file.read()
+    # text = text.lower()
+    text = text.replace(".", " .")
+    text = text.replace(",", " ,")
+    text = text.replace("?", " ?")
+    text = text.replace("!", " !")
+    text = text.replace(";", " ;")
+    text = text.replace(":", " :")
+    text = text.replace('"', "")
+    text = text.replace("'", "")
+    text = text.replace("(", "")
+    text = text.replace(")", "")
 text_array = text.split()
 
 print(text_array) # works
