@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include <ctype.h>
 #include "picoLM.h"
 #include "markov_data.h"
 
@@ -17,6 +18,8 @@
 
 int count = 0;
 int max_count = 100;
+int sentence_count = 0;
+int max_sentence = 3;
 void generate(char* last_word) {
     // count++;
     // if (count > max_count) {
@@ -25,7 +28,16 @@ void generate(char* last_word) {
     if (strcmp(last_word, "PROGRAM_START") == 0) {
         int chosen_index = rand() % arrlen(nodes);
         char* word = nodes[chosen_index].word;
-        printf("%s", word);
+        char first_letter = toupper(word[0]);
+        int i = 0;
+        while (word[i] != '\0') {
+            if (i == 0) {
+                printf("%c", first_letter);
+            } else {
+                printf("%c", word[i]);
+            }
+            i++;
+        }
         generate(word);
         return;
     } else {
@@ -43,7 +55,10 @@ void generate(char* last_word) {
                             printf(" %s", word);
                         }
                         if (strcmp(word, "?") == 0 || strcmp(word, "!") == 0 || strcmp(word, ".") == 0) {
-                            return;
+                            sentence_count++;
+                            if (sentence_count > max_sentence) {
+                                return;
+                            }
                         }
                         generate(word);
                         return;

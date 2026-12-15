@@ -10,6 +10,8 @@ text = text.replace(";", " ;")
 text = text.replace(":", " :")
 text = text.replace('"', "")
 text = text.replace("'", "")
+text = text.replace("(", "")
+text = text.replace(")", "")
 text_array = text.split()
 
 print(text_array) # works
@@ -27,7 +29,18 @@ for i in range(len(text_array)):
         word_count += 1
     if not text_array[i] in list_array[text_array[i-1]]:
         list_array[text_array[i-1]].append(text_array[i])
-    
+#     if i < len(text_array) - 1:
+#             if text_array[i+1] in [".", ",", "!", "?", ":", ";"]:
+#                 continue
+#             combined = text_array[i] + " " + text_array[i+1]
+#             if not combined in list_array:
+#                 list_array[combined] = []
+#                 word_count += 1
+#             if not combined in list_array[text_array[i-1]]:
+#                 list_array[text_array[i-1]].append(combined)
+
+# list_array = {k: v for k, v in list_array.items() if v}
+
 
 print(list_array)
 
