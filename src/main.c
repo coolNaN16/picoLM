@@ -6,6 +6,8 @@
 #include "markov_data.h"
 
 #define arrlen(arr) (sizeof(arr) / sizeof(arr[0]))
+#define is_a_punc(word) (strcmp(word, "?") == 0 || strcmp(word, "!") == 0 || strcmp(word, ".") == 0 || strcmp(word, ",") == 0 || strcmp(word, ";") == 0 || strcmp(word, ":") == 0)
+
 
 // Subject + Verb + Object
 // LLM <- LameLanguageModel
@@ -23,7 +25,7 @@ void generate(char* last_word) {
     if (strcmp(last_word, "PROGRAM_START") == 0) {
         int chosen_index = rand() % arrlen(nodes);
         char* word = nodes[chosen_index].word;
-        printf("%s ", word);
+        printf("%s", word);
         generate(word);
         return;
     } else {
@@ -35,7 +37,11 @@ void generate(char* last_word) {
                     if (word == NULL) {
                         // printf("c is empty\n");
                     } else {
-                        printf("%s ", word);
+                        if (is_a_punc(word)) {
+                           printf("%s", word); 
+                        } else {
+                            printf(" %s", word);
+                        }
                         if (strcmp(word, "?") == 0 || strcmp(word, "!") == 0 || strcmp(word, ".") == 0) {
                             return;
                         }
